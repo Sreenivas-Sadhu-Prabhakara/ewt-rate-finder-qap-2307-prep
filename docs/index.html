@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>EWT Rate Finder, QAP &amp; 2307 Prep · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for the payor side of Philippine expanded withholding tax: look up the right ATC and rate for a supplier payment, keep the ledger of what was withheld against what should have been, and read the 0619-E, the 1601-EQ, the Quarterly Alphalist of Payees and every BIR Form 2307 out of the same ledger.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> EWT · QAP · 2307 <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Tax &amp; compliance · Philippines · the payor's side</p>
+    <h1>Expanded withholding tax: find the rate, keep the ledger, prepare the QAP and the 2307s</h1>
+    <p class="lede">A business that pays suppliers has to withhold the right expanded rate, remit it on a 0619-E and a 1601-EQ, hand every supplier a Form 2307, and file a Quarterly Alphalist of Payees that agrees with all of it. Misrating is easy and under-documenting is easier. This keeps one ledger of payments and reads all four out of it.</p>
+    <div class="who">
+      <span class="pill">Businesses that withhold on suppliers</span>
+      <span class="pill reg">RR 2-98 as amended · RR 11-2018 · 0619-E · 1601-EQ · QAP · Form 2307</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>Four things, from one ledger of payments, so that the four cannot disagree with each other.</p>
+
+    <p><strong>It finds the rate.</strong> You pick the kind of income payment — professional fees, a rental, a contractor, a broker's commission, goods or services bought by a top withholding agent — and say who the payee is. The tool returns the <strong>ATC</strong>, the rate, the tax, what to pay the supplier, and the reason it landed on that line rather than the other one. Expanded withholding is worked on the income payment <em>exclusive of VAT</em>, so if you type the invoice total it takes the VAT out first and tells you the base it used.</p>
+
+    <p><strong>It gets the two-rate items right, or says why it cannot.</strong> Most professional, consultancy, commission and talent payments carry two rates — 5% or 10% for an individual, 10% or 15% for a non-individual — and the lower one has to be earned. It needs a <strong>sworn declaration of gross receipts</strong> on file and gross income under the threshold, and a VAT-registered individual is on the higher rate whatever the amount. The tool asks those three questions about the payee, keeps the answers with the payee, applies them everywhere, and <strong>defaults to the higher rate when the lower one has not been earned</strong> — because a payor answers for tax it should have withheld and did not.</p>
+
+    <p><strong>It keeps what you actually withheld beside what you should have.</strong> Every payment records the income, the ATC, the rate as the book stood that day, the expected tax and the tax actually deducted. Where those two differ the quarter flags it, naming the payment, the shortfall and the rule. It also flags the opposite misrating: a payment put on the lower-rate code for a payee whose own details point to the higher one.</p>
+
+    <p><strong>It prepares the filings.</strong> For any calendar quarter it produces the two <strong>0619-E</strong> monthly figures and what was remitted against each, the <strong>1601-EQ</strong> arithmetic with its Part II schedule by ATC, the <strong>Quarterly Alphalist of Payees</strong> as a downloadable worksheet in the alphalist's own column order, and a <strong>Form 2307</strong> worksheet per payee with the three months of income payments the certificate's Part III asks for — each one marked issued or outstanding, with its due date.</p>
+
+    <h2>Who it's for</h2>
+    <p>The <strong>payor side</strong> of Form 2307: any Philippine business that withholds on supplier payments. A company paying retainers to a CPA and a lawyer, a restaurant paying rent on its premises, a firm using security and janitorial contractors, an insurer paying agents' commissions, and — the case that catches people — a business that has been <strong>notified by the BIR that it is a top withholding agent</strong> and must now withhold 1% on goods and 2% on services from suppliers it never withheld from before.</p>
+    <p>It is built for the business without a tax department, where the person doing the withholding is the bookkeeper or the owner. If you are on the <em>receiving</em> end of 2307s, this is not your tool: it issues certificates, it does not collect them.</p>
+
+    <h2>The rules it implements</h2>
+
+    <h3>The rates and the codes</h3>
+    <p>Creditable (expanded) withholding on income payments is governed by <strong>Revenue Regulations No. 2-98, as amended</strong>, whose list of income payments subject to creditable withholding is section 2.57.2. The two-rate structure, the thresholds and the sworn-declaration mechanism in the tool come from the amendments made by <strong>Revenue Regulations No. 11-2018</strong>, which implemented the withholding provisions of the <strong>TRAIN Act (Republic Act No. 10963)</strong>.</p>
+    <p>The built-in table of Alphanumeric Tax Codes was read line by line from the <strong>Schedule of Alphanumeric Tax Codes printed on BIR Form No. 1601-EQ, January 2019 (ENCS)</strong> — the schedule on the return itself. It covers the supplier payments a small business most often withholds on:</p>
+    <table class="breakdown">
+        <thead><tr><th>Income payment</th><th>Individual (WI)</th><th>Non-individual (WC)</th></tr></thead>
+        <tbody>
+          <tr><td>Professional fees, talent fees, entertainers</td><td>5% or 10%</td><td>10% or 15%</td></tr>
+          <tr><td>Management and technical consultants</td><td>5% or 10%</td><td>10% or 15%</td></tr>
+          <tr><td>Business and bookkeeping agents and agencies</td><td>5% or 10%</td><td>10% or 15%</td></tr>
+          <tr><td>Insurance agents and adjusters</td><td>5% or 10%</td><td>10% or 15%</td></tr>
+          <tr><td>Brokers' and agents' commissions</td><td>5% or 10%</td><td>10% or 15%</td></tr>
+          <tr><td>Independent sales representatives and marketing agents</td><td>5% or 10%</td><td>10% or 15%</td></tr>
+          <tr><td>Medical practitioners paid by a hospital, clinic or HMO</td><td>5% or 10%</td><td>10% or 15%</td></tr>
+          <tr><td>Directors' fees, where the director is not an employee</td><td>5% or 10%</td><td>—</td></tr>
+          <tr><td>Rentals of real and personal property, poles, billboards</td><td>5%</td><td>5%</td></tr>
+          <tr><td>Certain contractors</td><td>2%</td><td>2%</td></tr>
+          <tr><td>Suppliers of agricultural products, above the annual floor</td><td>1%</td><td>1%</td></tr>
+          <tr><td>Goods, by a top withholding agent</td><td>1%</td><td>1%</td></tr>
+          <tr><td>Services, by a top withholding agent</td><td>2%</td><td>2%</td></tr>
+        </tbody>
+    </table>
+    <p>That is <strong>not the whole schedule</strong>, and a code or a rate can be changed by a later issuance. Every line is editable and you can add any ATC the table does not carry, with its own rate, under <strong>Rate book</strong> — your correction is kept with your ledger and the built-in line comes back if you undo it. <strong>Check the current schedule against the table before you rely on it.</strong></p>
+
+    <h3>Which of the two rates applies</h3>
+    <p>For every two-rate item the tool asks three things about the payee and shows you which one decided the answer:</p>
+    <ul>
+      <li><strong>Is a sworn declaration of gross receipts on file?</strong> Without one the lower rate is not available at all, whatever the payee earns.</li>
+      <li><strong>Is gross income for the year over the threshold?</strong> <strong>₱3,000,000</strong> for an individual, <strong>₱720,000</strong> for a non-individual. Over it, the higher rate.</li>
+      <li><strong>Is the payee a VAT-registered individual?</strong> If so, the higher rate regardless of amount.</li>
+    </ul>
+    <p>The tool cannot verify any of the three. It applies what you tell it, and it takes the safe side when you have not told it anything.</p>
+
+    <h3>Top withholding agents</h3>
+    <p>A payor the BIR has notified as a <strong>top withholding agent</strong> withholds <strong>1% on goods</strong> and <strong>2% on services</strong> from its local or resident suppliers for payments no other item covers. Two conditions matter and the tool asks about both: a <strong>regular supplier</strong> — six or more transactions with you in the current or the previous year — is covered on every payment whatever its size, while a supplier that is not a regular one is covered only on a <strong>single purchase at or above the casual-purchase floor</strong>. That floor is a parameter you can edit, labelled <em>check current rules</em>, and the tool ships ₱10,000 as the starting figure.</p>
+    <p>If you are not a top withholding agent, say so under <strong>Payor &amp; settings</strong> and these two items will tell you that nothing is withheld rather than quietly giving you a rate.</p>
+
+    <h3>The returns, the alphalist and the certificates</h3>
+    <table class="breakdown">
+        <thead><tr><th>Form</th><th>What it is</th><th>When, as this tool states it</th></tr></thead>
+        <tbody>
+          <tr><td><strong>0619-E</strong></td><td>Monthly remittance form, creditable income taxes withheld (expanded)</td><td>The 10th day of the month following, for the <strong>first and second month</strong> of the quarter only</td></tr>
+          <tr><td><strong>1601-EQ</strong></td><td>Quarterly remittance return, creditable income taxes withheld (expanded)</td><td>The last day of the month following the close of the quarter</td></tr>
+          <tr><td><strong>QAP</strong></td><td>Quarterly Alphalist of Payees, attached to the 1601-EQ</td><td>With the 1601-EQ</td></tr>
+          <tr><td><strong>2307</strong></td><td>Certificate of creditable tax withheld at source, to each payee</td><td>Within 20 days after the close of the quarter</td></tr>
+        </tbody>
+    </table>
+    <p>The third month of a quarter carries no 0619-E — its tax is remitted on the 1601-EQ itself — so the tool does not offer one and refuses to record one. A due date that lands on a Saturday or Sunday is shown moved to the Monday, with the statutory date beside it. <strong>Public holidays also move a deadline and this tool does not know them</strong>, and <strong>eFPS filers have staggered 0619-E dates by industry group, which are not modelled here.</strong> Confirm your own dates.</p>
+
+    <h3>Money</h3>
+    <p>Every amount is whole <strong>centavos in a 64-bit integer</strong> from the moment it is parsed, in the Go package, under test. No tax figure anywhere in this tool is ever a binary float. Tax is the base times the rate in basis points, rounded half up to the centavo; VAT is taken out of an inclusive amount the same way. An amount with three decimal places is refused rather than truncated, because a silently truncated amount is a wrong tax.</p>
+
+    <h2>What it flags before you file</h2>
+    <p>Reading a quarter is where the tool earns its keep. It raises, naming the payment or the payee:</p>
+    <ul>
+      <li><strong>Under-withholding</strong> — ₱x was deducted where the rate gives ₱y. The shortfall is the payor's problem, not the payee's, which is why it is the one flag that is always red.</li>
+      <li><strong>Over-withholding</strong> — the other direction, which the payee will notice when they credit the 2307.</li>
+      <li><strong>The wrong tier</strong> — the lower-rate code used for a payee whose own details point to the higher rate, and the reverse.</li>
+      <li><strong>A month withheld but not remitted</strong>, once its 0619-E date has gone by.</li>
+      <li><strong>A remittance that does not match the ledger</strong>, with the difference that carries into the 1601-EQ.</li>
+      <li><strong>A 2307 not marked issued</strong> after its 20-day date, and <strong>a payee with no TIN on file</strong> — the alphalist and the certificate both need it.</li>
+    </ul>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre># build it once, then run the binary anywhere
+go build -o ewt-rate-finder-qap-2307-prep .
+./ewt-rate-finder-qap-2307-prep
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./ewt-rate-finder-qap-2307-prep -addr 127.0.0.1:8205 -data ~/ewt-2026.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+    <p>Start under <strong>Payor &amp; settings</strong> with your registered name, TIN and whether you are a top withholding agent, then add the suppliers you withhold from. Everything else follows from the payments.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It holds the payor's details, your suppliers and their TINs, every payment and what was withheld, the remittances and which certificates have gone out. It is written with <strong>owner-only permissions</strong> and written atomically — to a temporary file in the same directory, then renamed into place — so an interrupted write cannot corrupt what you already had. Back it up by copying that one file.</p>
+    <p>Nothing leaves your machine. The interface is embedded in the binary, the tool binds to loopback, and it makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no analytics, no update check, no third-party script or font, and no connection to the BIR or to eFPS. A supplier's TIN and what you paid them are among the most sensitive records a small business keeps, and they stay in one file you control.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>The rate, with its reasoning</h3>
+        <p>ATC, rate, tax, net to the supplier — and the sentence that says why this line and not the other. For a supplier already on your list it reads their profile; for one you have not added yet you answer the three questions in place.</p>
+      </div>
+      <div class="feat">
+        <h3>VAT taken out first</h3>
+        <p>Type the invoice total, tick <em>includes VAT</em>, and the tool brings it back to the income payment at your VAT rate before applying anything. The base it used is shown, so the arithmetic is checkable.</p>
+      </div>
+      <div class="feat">
+        <h3>Withheld against expected</h3>
+        <p>Every payment carries both, and the rate as the book stood the day you saved it. Correcting the book later never rewrites a quarter you have already filed.</p>
+      </div>
+      <div class="feat">
+        <h3>The 1601-EQ Part II schedule</h3>
+        <p>The quarter's tax base and tax withheld grouped by ATC and rate, which is the shape the return asks for, with total withheld less total remitted and what is still due.</p>
+      </div>
+      <div class="feat">
+        <h3>The alphalist as a worksheet</h3>
+        <p>One row per payee and ATC, the three months side by side, in the QAP's own column order, downloadable as CSV with a formula-injection guard on every name.</p>
+      </div>
+      <div class="feat">
+        <h3>A 2307 worksheet per payee</h3>
+        <p>The three months of income payments and the tax withheld per ATC, with the 20-day due date, marked issued or outstanding, and printable.</p>
+      </div>
+      <div class="feat">
+        <h3>An editable rate book</h3>
+        <p>Override any built-in line, add any ATC the table does not carry, and undo your change to bring the built-in back. A code your payments still use cannot be removed out from under them.</p>
+      </div>
+      <div class="feat">
+        <h3>Deadlines moved off weekends</h3>
+        <p>Four dates per quarter, each shown statutory and effective. Holidays are not known to the tool and it says so rather than pretending.</p>
+      </div>
+      <div class="feat">
+        <h3>Integer centavos throughout</h3>
+        <p>Parsed to whole centavos in an int64 and never anything else. Rounding is half up to the centavo, in one tested function, with no second copy in the browser.</p>
+      </div>
+    </div>
+
+    <h2>Scope and accuracy: what it does not do</h2>
+    <details class="assumptions">
+      <summary>Every figure, and what it is based on</summary>
+      <p><strong>The ATC table.</strong> Read from the schedule printed on BIR Form No. 1601-EQ, January 2019 (ENCS). It is a subset — the items a small business meets — not the whole schedule, and it predates any issuance since. Check it and correct it in the rate book.</p>
+      <p><strong>The thresholds, ₱3,000,000 and ₱720,000.</strong> From the two-rate structure introduced by Revenue Regulations No. 11-2018. They are stated in the interface where they are used.</p>
+      <p><strong>The casual-purchase floor, ₱10,000.</strong> A user-editable parameter labelled <em>check current rules</em>, used only for a top withholding agent's purchase from a supplier that is not a regular one.</p>
+      <p><strong>The VAT rate, 12%.</strong> A user-editable parameter labelled <em>check current rules</em>, used only to bring a VAT-inclusive amount back to the income payment.</p>
+      <p><strong>The annual floors this tool does not track.</strong> Two items carry a cumulative annual floor that depends on your whole year with that supplier: personal property leases above ₱10,000 a year, and agricultural products above a cumulative annual amount. The tool does <strong>not</strong> track either cumulative total; the caveat is shown against the item and you enter only what is above the floor.</p>
+      <p><strong>No penalty, interest or compromise arithmetic.</strong> A late remittance attracts surcharge, interest and compromise penalties that depend on the assessment. The tool flags that a month was not remitted; it does not price it.</p>
+      <p><strong>No form is filed, and no form is filled in.</strong> There is no eBIRForms package, no eFPS connection and no DAT file here. The QAP download is a <strong>worksheet</strong> to encode from or to check an encoded file against — it is not the file the BIR's validation module takes. The 2307 view prints the figures to copy onto the current BIR form; it is not that form.</p>
+      <p><strong>No compensation, no final tax, no VAT return.</strong> This is expanded (creditable) withholding only: not 1601-C, not 1604-E or any annual alphalist, not final withholding, not withholding VAT, and not the 2316.</p>
+      <p><strong>Whether a supplier is one of the listed contractors</strong> — or a professional, or a top withholding agent's "services" rather than "goods" — is a reading of the regulations, not of this tool. It applies the rate for the item you choose.</p>
+    </details>
+
+    <div class="note">
+      <p><strong>Rates, codes, thresholds and deadlines change, and this tool is not the authority on any of them.</strong> Every rate in it is editable for exactly that reason, and the built-in table names the printing it was read from so that you can compare it against the current one.</p>
+      <p>This is a bookkeeping and preparation aid. <strong>It is not tax advice</strong>, it is not a filing service, it submits nothing on your behalf, and it is connected to no BIR system. It knows only what you typed in: a payment you did not record cannot appear on the alphalist, a supplier marked as having a sworn declaration that does not exist will be given the lower rate, and a wrong ATC stays wrong.</p>
+      <p>Confirm the ATC, the rate, the thresholds, the forms and the dates with the <strong>Bureau of Internal Revenue</strong> or your own accountant before you remit or file anything.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

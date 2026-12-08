@@ -1,0 +1,19 @@
+# the built binary
+/ewt-rate-finder-qap-2307-prep
+/ewt-rate-finder-qap-2307-prep.exe
+
+# the ledger — these are your suppliers' TINs and payments, never commit them
+*-data.json
+*-data.json.tmp-*
+qap-*.csv
+payments-*.csv
+
+# scratch space for local test runs
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

@@ -1,0 +1,141 @@
+/* EWT Rate Finder, QAP & 2307 Prep — the few components the shared kit does not
+   carry: the finding panel, the quarter counts strip, the flag list and the
+   2307 worksheets. Everything is built from the kit's own tokens so light and
+   dark both work without a second set of colours. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 26px 0 6px; font-size: .98rem; }
+.panel > p.hint, .panel p.hint { font-size: .85rem; color: var(--ink-3); max-width: 76ch; margin: 0 0 12px; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+
+.empty { font-size: .9rem; color: var(--ink-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+
+/* the quarter / as-of line above the tabs */
+.qline { display: grid; grid-template-columns: 150px 230px 200px; gap: 14px; align-items: end; margin: 22px 0 0; }
+.qline .field { margin: 0; }
+
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+/* the schedule's own wording for the selected kind of payment */
+.covers { font-size: .86rem; color: var(--ink-2); margin: 2px 0 14px; max-width: 80ch;
+  border-left: 3px solid var(--line-2); padding-left: 12px; }
+.covers .caveat { display: block; margin-top: 6px; color: var(--warn); }
+
+.one-toggle { display: flex; gap: 9px; align-items: baseline; font-size: .87rem; color: var(--ink-2);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 11px; background: var(--surface-2); cursor: pointer; }
+.toggles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin: 0 0 14px; }
+.toggles label { display: flex; gap: 9px; align-items: baseline; font-size: .87rem; color: var(--ink-2);
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; background: var(--surface-2); cursor: pointer; }
+.toggles input, .one-toggle input { margin: 0; flex: none; }
+
+/* counts strip */
+.counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; }
+.counts .c { flex: 1 1 130px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface-2); padding: 10px 12px; }
+.counts .c .n { font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.counts .c .l { font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.counts .c.red { border-left: 3px solid var(--bad); }
+.counts .c.red .n { color: var(--bad); }
+.counts .c.green { border-left: 3px solid var(--ok); }
+.counts .c.green .n { color: var(--ok); }
+.counts .c.tool { border-left: 3px solid var(--tool); }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono);
+  font-size: .72rem; padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+  border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); }
+.chip.red { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
+.chip.amber { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
+.chip.green { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+.chip.tool { color: var(--tool-text); border-color: color-mix(in srgb, var(--tool) 40%, var(--line)); }
+
+/* tables */
+.tablewrap { overflow-x: auto; }
+table.board { min-width: 760px; }
+table.board.wide { min-width: 1120px; }
+table.board td.mono, table.board td.num { font-variant-numeric: tabular-nums; }
+table.board td.mono { font-family: var(--mono); font-size: .8rem; }
+table.board td .sub2 { display: block; font-size: .76rem; color: var(--ink-3); }
+table.board td.acts { white-space: nowrap; }
+table.board tr.short td { background: color-mix(in srgb, var(--bad) 7%, transparent); }
+table.board button { font: inherit; font-size: .76rem; cursor: pointer; padding: 4px 9px; border-radius: 7px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+table.board button:hover { color: var(--ink); border-color: var(--ink-3); }
+table.board button.danger:hover { color: var(--bad); border-color: var(--bad); }
+
+/* the finder's answer */
+.finding { border-radius: var(--radius); border: 1px solid var(--line); padding: 18px 20px; margin: 4px 0 16px;
+  background: var(--surface); }
+.finding.yes { border-color: color-mix(in srgb, var(--tool) 40%, var(--line));
+  background: color-mix(in srgb, var(--tool) 7%, var(--surface)); }
+.finding.no { border-color: var(--line-2); background: var(--surface-2); }
+.finding .k { font-size: .76rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
+.finding .v { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; margin: 2px 0 4px; line-height: 1.15;
+  font-variant-numeric: tabular-nums; }
+.finding.yes .v { color: var(--tool-text); }
+.finding dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px 16px; margin: 14px 0 0; }
+.finding dl div { min-width: 0; }
+.finding dt { font-size: .7rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.finding dd { margin: 1px 0 0; font-size: .95rem; font-variant-numeric: tabular-nums; font-weight: 700; }
+.finding .atc { font-family: var(--mono); }
+.reasons { list-style: none; padding: 0; margin: 14px 0 0; }
+.reasons li { font-size: .88rem; color: var(--ink-2); padding: 9px 0; border-top: 1px solid var(--line); }
+
+/* flags */
+.flaglist { display: grid; gap: 9px; }
+.flaglist .f { border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2);
+  padding: 11px 13px; font-size: .87rem; color: var(--ink-2); border-left: 3px solid var(--line-2); }
+.flaglist .f.bad { border-left-color: var(--bad); }
+.flaglist .f.warn { border-left-color: var(--warn); }
+.flaglist .f .s { display: block; font-size: .76rem; color: var(--ink-3); font-family: var(--mono); margin-bottom: 3px; }
+
+/* what the quarter still owes */
+.due { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2);
+  padding: 15px 17px; border-top: 3px solid var(--tool); }
+.due dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 16px; margin: 0; }
+.due dt { font-size: .7rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.due dd { margin: 1px 0 0; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.due dd.red { color: var(--bad); }
+.due dd.green { color: var(--ok); }
+.due p { margin: 12px 0 0; font-size: .85rem; color: var(--ink-2); }
+
+/* 2307 worksheets */
+.cert { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin: 14px 0;
+  border-top: 3px solid var(--tool); background: var(--surface); }
+.cert > h3 { margin: 0 0 2px; font-size: 1rem; display: flex; gap: 9px; align-items: baseline; flex-wrap: wrap; }
+.cert .idline { font-size: .82rem; color: var(--ink-3); margin: 0 0 10px; font-family: var(--mono); }
+.cert table { width: 100%; border-collapse: collapse; margin: 0 0 12px; }
+.cert th, .cert td { text-align: right; font-size: .84rem; padding: 6px 8px; border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums; }
+.cert th:first-child, .cert td:first-child { text-align: left; }
+.cert th { font-size: .7rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+.cert tr.total td { font-weight: 800; border-bottom: none; }
+.cert .issue { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+.cert .issue .field { margin: 0; min-width: 170px; }
+
+.mono-block { font-family: var(--mono); font-size: .82rem; color: var(--ink-2);
+  overflow-wrap: anywhere; white-space: pre-wrap; }
+#data-file { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 26ch; }
+
+@media (max-width: 680px) {
+  /* Two date inputs side by side are unreadable at phone width, and a date
+     input will not shrink below its own controls. */
+  .row2, .row3, .qline { grid-template-columns: 1fr; }
+  .counts .c { flex-basis: calc(50% - 5px); }
+  #data-file { display: none; }
+  .brand .tag { display: none; }
+}
+
+@media print {
+  .tabs, .flash, .qline, .btnrow, .toggles, .topbar, form { display: none; }
+  .panel { border: none; padding: 0; margin: 0; }
+  .cert { break-inside: avoid; }
+  .hero .lede, .hero .who { display: none; }
+  .panel p.hint, .panel p.note { display: none; }
+}

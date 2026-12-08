@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>EWT Rate Finder, QAP &amp; 2307 Prep · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> EWT · QAP · 2307 <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your ledger is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Tax &amp; compliance · Philippines · the payor's side</p>
+    <h1>Expanded withholding tax: find the rate, keep the ledger, prepare the QAP and the 2307s</h1>
+    <p class="lede">Withhold the right expanded rate on a supplier payment, keep what was actually deducted beside what should have been, and read the 0619-E, the 1601-EQ, the Quarterly Alphalist of Payees and every BIR Form 2307 you owe out of the same ledger.</p>
+    <div class="who">
+      <span class="pill">Businesses that withhold on suppliers</span>
+      <span class="pill reg">RR 2-98 as amended · 0619-E · 1601-EQ · QAP · Form 2307</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <div class="qline">
+    <div class="field">
+      <label for="q-year">Quarter <span class="hint">calendar quarters</span></label>
+      <div class="inp"><input type="number" id="q-year" min="2000" max="2200" step="1"></div>
+    </div>
+    <div class="field">
+      <label for="q-q">&nbsp;</label>
+      <select id="q-q">
+        <option value="1">Q1 · Jan–Mar</option>
+        <option value="2">Q2 · Apr–Jun</option>
+        <option value="3">Q3 · Jul–Sep</option>
+        <option value="4">Q4 · Oct–Dec</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="asof">As of <span class="hint">what lateness is judged against</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="finder" aria-pressed="true">Rate finder</button>
+    <button type="button" data-tab="payments" aria-pressed="false">Payments</button>
+    <button type="button" data-tab="payees" aria-pressed="false">Suppliers</button>
+    <button type="button" data-tab="quarter" aria-pressed="false">0619-E &amp; 1601-EQ</button>
+    <button type="button" data-tab="qap" aria-pressed="false">QAP (alphalist)</button>
+    <button type="button" data-tab="certs" aria-pressed="false">2307s to issue</button>
+    <button type="button" data-tab="rates" aria-pressed="false">Rate book</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Payor &amp; settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── rate finder ───────── -->
+  <section class="card panel" id="panel-finder">
+    <h2>What do I withhold on this payment?</h2>
+    <div class="row2">
+      <div class="field">
+        <label for="f-nature">Kind of payment</label>
+        <select id="f-nature"></select>
+      </div>
+      <div class="field">
+        <label for="f-payee">Supplier</label>
+        <select id="f-payee"></select>
+      </div>
+    </div>
+    <p class="covers" id="f-covers"></p>
+
+    <div id="f-profile">
+      <p class="hint">This supplier is not on your list, so describe them. Once added under <strong>Suppliers</strong> these answers are kept with the payee and used everywhere.</p>
+      <div class="row2">
+        <div class="field">
+          <label for="f-kind">Payee</label>
+          <select id="f-kind">
+            <option value="individual">An individual (ATCs beginning WI)</option>
+            <option value="nonindividual">A corporation or other non-individual (WC)</option>
+          </select>
+        </div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="f-sworn"> A sworn declaration of gross receipts is on file</label>
+        <label><input type="checkbox" id="f-over"> Gross income for the year is over the threshold</label>
+        <label><input type="checkbox" id="f-vat"> VAT-registered individual</label>
+        <label><input type="checkbox" id="f-regular"> A regular supplier (six or more transactions this year or last)</label>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="f-amount">Amount <span class="hint">the income payment, or the invoice total</span></label>
+        <div class="inp has-pre"><span class="pre">₱</span><input type="text" id="f-amount" inputmode="decimal" placeholder="20,000.00"></div>
+      </div>
+      <div class="field">
+        <label for="f-vatinc">&nbsp;</label>
+        <label class="one-toggle"><input type="checkbox" id="f-vatinc"> that amount includes VAT — take the VAT out first</label>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="f-run">Find the rate</button>
+    </div>
+    <div id="f-result"></div>
+    <p class="note">Expanded withholding is worked on the income payment <strong>exclusive of VAT</strong>. The two-rate items turn on the sworn declaration and the income threshold, which this tool cannot verify — it applies what you tell it, and defaults to the higher rate when the lower one has not been earned.</p>
+  </section>
+
+  <!-- ───────── payments ───────── -->
+  <section class="card panel" id="panel-payments" hidden>
+    <h2>Record a payment and the tax taken out of it</h2>
+    <form id="pay-form" autocomplete="off">
+      <input type="hidden" id="pm-id">
+      <div class="row3">
+        <div class="field">
+          <label for="pm-date">Date of payment</label>
+          <div class="inp"><input type="date" id="pm-date"></div>
+        </div>
+        <div class="field">
+          <label for="pm-payee">Supplier</label>
+          <select id="pm-payee"></select>
+        </div>
+        <div class="field">
+          <label for="pm-atc">ATC <span class="hint">use the finder if unsure</span></label>
+          <select id="pm-atc"></select>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="pm-amount">Amount</label>
+          <div class="inp has-pre"><span class="pre">₱</span><input type="text" id="pm-amount" inputmode="decimal" placeholder="20,000.00"></div>
+          <label class="one-toggle"><input type="checkbox" id="pm-vatinc"> includes VAT</label>
+        </div>
+        <div class="field">
+          <label for="pm-withheld">Tax actually withheld <span class="hint">leave blank for what the rate says</span></label>
+          <div class="inp has-pre"><span class="pre">₱</span><input type="text" id="pm-withheld" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <label for="pm-ref">Reference <span class="hint">cheque, voucher or OR number</span></label>
+          <div class="inp"><input type="text" id="pm-ref" maxlength="80"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="pm-note">Note</label>
+        <div class="inp"><input type="text" id="pm-note" maxlength="200"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="pm-save">Save the payment</button>
+        <button class="btn ghost" type="button" id="pm-reset">Clear the form</button>
+      </div>
+    </form>
+
+    <h3 class="sub">Payments in <span id="pay-quarter"></span></h3>
+    <div class="tablewrap">
+      <table class="breakdown board" id="pay-table">
+        <thead><tr>
+          <th>Date</th><th>Supplier</th><th>ATC</th><th class="num">Income (ex-VAT)</th>
+          <th class="num">Rate</th><th class="num">Expected</th><th class="num">Withheld</th><th>Reference</th><th></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="pay-empty" hidden>No payments recorded in this quarter.</p>
+    <div class="btnrow">
+      <a class="btn ghost" id="pay-export" href="api/payments.csv">Download the payments worksheet</a>
+    </div>
+    <p class="note">The rate is kept with the payment as the rate book stood when you saved it, so correcting the book later does not rewrite a quarter you have already filed.</p>
+  </section>
+
+  <!-- ───────── suppliers ───────── -->
+  <section class="card panel" id="panel-payees" hidden>
+    <h2>Suppliers you withhold from</h2>
+    <form id="payee-form" autocomplete="off">
+      <input type="hidden" id="py-id">
+      <div class="row2">
+        <div class="field">
+          <label for="py-kind">Payee</label>
+          <select id="py-kind">
+            <option value="individual">An individual</option>
+            <option value="nonindividual">A corporation or other non-individual</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="py-tin">TIN <span class="hint">nine digits, plus the branch code if any</span></label>
+          <div class="inp"><input type="text" id="py-tin" maxlength="24" placeholder="123-456-789-000"></div>
+        </div>
+      </div>
+      <div class="field" id="py-corp">
+        <label for="py-regname">Registered name</label>
+        <div class="inp"><input type="text" id="py-regname" maxlength="160"></div>
+      </div>
+      <div class="row3" id="py-indiv" hidden>
+        <div class="field">
+          <label for="py-last">Last name</label>
+          <div class="inp"><input type="text" id="py-last" maxlength="60"></div>
+        </div>
+        <div class="field">
+          <label for="py-first">First name</label>
+          <div class="inp"><input type="text" id="py-first" maxlength="60"></div>
+        </div>
+        <div class="field">
+          <label for="py-middle">Middle name</label>
+          <div class="inp"><input type="text" id="py-middle" maxlength="60"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="py-address">Address</label>
+          <div class="inp"><input type="text" id="py-address" maxlength="200"></div>
+        </div>
+        <div class="field">
+          <label for="py-zip">ZIP</label>
+          <div class="inp"><input type="text" id="py-zip" maxlength="10"></div>
+        </div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="py-sworn"> Sworn declaration of gross receipts on file</label>
+        <label><input type="checkbox" id="py-over"> Gross income for the year over the threshold</label>
+        <label><input type="checkbox" id="py-vat"> VAT-registered individual</label>
+        <label><input type="checkbox" id="py-regular"> Regular supplier (six or more transactions)</label>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save the supplier</button>
+        <button class="btn ghost" type="button" id="py-reset">Clear the form</button>
+      </div>
+    </form>
+
+    <h3 class="sub">On the list</h3>
+    <div class="tablewrap">
+      <table class="breakdown board" id="payee-table">
+        <thead><tr><th>Name</th><th>TIN</th><th>Payee</th><th>Rate basis</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="payee-empty" hidden>No suppliers yet. Add the ones you withhold from — the alphalist and every 2307 need the name and TIN exactly as registered.</p>
+    <p class="note">The threshold is <strong>₱3,000,000</strong> of gross income for an individual and <strong>₱720,000</strong> for a non-individual. A VAT-registered individual is on the higher rate whatever the amount. Without a sworn declaration the lower rate is not available at all.</p>
+  </section>
+
+  <!-- ───────── quarter ───────── -->
+  <section class="card panel" id="panel-quarter" hidden>
+    <h2>The quarter: two 0619-E months, then the 1601-EQ</h2>
+    <div class="counts" id="q-counts"></div>
+    <div class="tablewrap">
+      <table class="breakdown board" id="q-months">
+        <thead><tr><th>Month</th><th class="num">Payments</th><th class="num">Income</th><th class="num">Withheld</th><th class="num">Remitted</th><th>0619-E</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">Record a 0619-E remittance</h3>
+    <form id="rm-form" autocomplete="off">
+      <div class="row3">
+        <div class="field">
+          <label for="rm-month">Month</label>
+          <select id="rm-month"></select>
+        </div>
+        <div class="field">
+          <label for="rm-amount">Amount remitted</label>
+          <div class="inp has-pre"><span class="pre">₱</span><input type="text" id="rm-amount" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <label for="rm-paidon">Paid on</label>
+          <div class="inp"><input type="date" id="rm-paidon"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="rm-ref">Reference</label>
+        <div class="inp"><input type="text" id="rm-ref" maxlength="80"></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save the remittance</button></div>
+    </form>
+    <p class="note">A 0619-E is filed for the <strong>first and second month</strong> of a quarter only. The third month's tax is remitted on the 1601-EQ itself, so it is not offered here.</p>
+
+    <h3 class="sub">1601-EQ, Part II — the schedule by ATC</h3>
+    <div class="tablewrap">
+      <table class="breakdown board" id="q-schedule">
+        <thead><tr><th>ATC</th><th class="num">Rate</th><th class="num">Tax base for the quarter</th><th class="num">Tax withheld</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="q-schedule-empty" hidden>Nothing withheld in this quarter.</p>
+
+    <h3 class="sub">What the quarter still owes</h3>
+    <div id="q-due"></div>
+
+    <h3 class="sub">Before you file</h3>
+    <div id="q-flags"></div>
+
+    <h3 class="sub">Due dates</h3>
+    <div class="tablewrap">
+      <table class="breakdown board" id="q-deadlines">
+        <thead><tr><th>Form</th><th>For</th><th>What</th><th>Statutory date</th><th>Falls on</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">A date that lands on a Saturday or Sunday is shown moved to the Monday. <strong>Public holidays also move a deadline and this tool does not know them.</strong> eFPS filers have staggered 0619-E dates by industry group, which are not modelled here — confirm your own.</p>
+  </section>
+
+  <!-- ───────── QAP ───────── -->
+  <section class="card panel" id="panel-qap" hidden>
+    <h2>Quarterly Alphalist of Payees</h2>
+    <p class="hint">One line per payee and ATC, the three months side by side. This is a worksheet to encode from or to check an encoded file against — it is <strong>not</strong> the DAT file the BIR's validation module takes.</p>
+    <div class="tablewrap">
+      <table class="breakdown board wide" id="qap-table">
+        <thead><tr>
+          <th class="num">Seq</th><th>TIN</th><th>Branch</th><th>Payee</th><th>ATC</th><th>Nature</th><th class="num">Rate</th>
+          <th class="num" data-month="0"></th><th class="num" data-month="1"></th><th class="num" data-month="2"></th>
+          <th class="num">Total income</th><th class="num">Total withheld</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="qap-empty" hidden>No payments in this quarter, so the alphalist is empty.</p>
+    <div class="btnrow">
+      <a class="btn primary" id="qap-export" href="api/qap.csv">Download the alphalist</a>
+      <button class="btn ghost" type="button" id="qap-print">Print it</button>
+    </div>
+  </section>
+
+  <!-- ───────── 2307s ───────── -->
+  <section class="card panel" id="panel-certs" hidden>
+    <h2>Certificates of creditable tax withheld (BIR Form 2307)</h2>
+    <p class="hint">One per payee per quarter, with the three months of income payments Part III asks for. Mark the day you handed it over; until then it is counted as outstanding.</p>
+    <div id="certs-body"></div>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="certs-print">Print these worksheets</button>
+    </div>
+    <p class="note">This prints the figures to copy onto the form. It is not the BIR's own 2307 form and it is not a filled-in form — use the current form from the BIR and transcribe the numbers.</p>
+  </section>
+
+  <!-- ───────── rate book ───────── -->
+  <section class="card panel" id="panel-rates" hidden>
+    <h2>Rate book</h2>
+    <p class="hint">The built-in table covers the supplier payments a small business most often withholds on. <strong>It is not the whole schedule</strong>, and a rate or a code can be changed by a later issuance — add or correct any line here and the correction is kept with your ledger.</p>
+    <form id="rt-form" autocomplete="off">
+      <div class="row3">
+        <div class="field">
+          <label for="rt-atc">ATC <span class="hint">WI or WC and three digits</span></label>
+          <div class="inp"><input type="text" id="rt-atc" maxlength="5" placeholder="WC157"></div>
+        </div>
+        <div class="field">
+          <label for="rt-nature">Kind of payment</label>
+          <select id="rt-nature"></select>
+        </div>
+        <div class="field">
+          <label for="rt-percent">Rate</label>
+          <div class="inp has-suf"><input type="text" id="rt-percent" inputmode="decimal" placeholder="2"><span class="suf">%</span></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="rt-tier">Tier <span class="hint">for a two-rate item</span></label>
+          <select id="rt-tier">
+            <option value="">One rate only</option>
+            <option value="lower">The lower rate</option>
+            <option value="higher">The higher rate</option>
+          </select>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save the line</button></div>
+    </form>
+    <div class="tablewrap">
+      <table class="breakdown board" id="rates-table">
+        <thead><tr><th>ATC</th><th>Kind of payment</th><th>Payee</th><th>Tier</th><th class="num">Rate</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note" id="rates-source"></p>
+  </section>
+
+  <!-- ───────── payor & settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>The payor, and the figures you can change</h2>
+    <form id="po-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="po-name">Registered name of the withholding agent</label>
+          <div class="inp"><input type="text" id="po-name" maxlength="160"></div>
+        </div>
+        <div class="field">
+          <label for="po-tin">TIN</label>
+          <div class="inp"><input type="text" id="po-tin" maxlength="24" placeholder="009-876-543-000"></div>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="po-address">Registered address</label>
+          <div class="inp"><input type="text" id="po-address" maxlength="200"></div>
+        </div>
+        <div class="field">
+          <label for="po-zip">ZIP</label>
+          <div class="inp"><input type="text" id="po-zip" maxlength="10"></div>
+        </div>
+        <div class="field">
+          <label for="po-rdo">RDO code</label>
+          <div class="inp"><input type="text" id="po-rdo" maxlength="10"></div>
+        </div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="po-top"> We have been notified by the BIR that we are a <strong>top withholding agent</strong></label>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="po-casual">Casual purchase floor <span class="hint">check current rules</span></label>
+          <div class="inp has-pre"><span class="pre">₱</span><input type="text" id="po-casual" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <label for="po-vat">VAT rate used to strip VAT <span class="hint">check current rules</span></label>
+          <div class="inp has-suf"><input type="text" id="po-vat" inputmode="decimal"><span class="suf">%</span></div>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save</button></div>
+    </form>
+    <h3 class="sub">Your ledger file</h3>
+    <p id="data-file-full" class="mono-block"></p>
+    <p class="note">Everything you type is in that one JSON file, written with owner-only permissions. Back it up by copying it. The file holds your suppliers' TINs and what each was paid — nothing is sent anywhere, there is no account and no telemetry, and this tool makes no outbound network call of any kind.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>Not tax advice. Confirm every rate and date with the BIR or your own accountant.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
